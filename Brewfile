@@ -43,6 +43,7 @@ brew 'yarn'
 # db
 #brew 'sqlite'
 #brew 'postgresql'
+brew 'libpq'
 
 # redis
 #brew 'redis'
