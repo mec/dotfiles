@@ -193,11 +193,14 @@ let g:ale_linters = {
 \   'markdown': ['cspell'],
 \   'ruby': ['rubocop', 'ruby-lsp', 'cspell'],
 \   'javascript': ['eslint', 'cspell'],
+\   'typescript': ['eslint', 'cspell'],
 \   'haml': ['hamllint', 'rubocop', 'cspell'],
 \   'gitcommit': ['gitlint', 'cspell'],
-\   'eruby': ['erblint', 'cspell'],
+\   'eruby': ['herb-lint', 'cspell'],
 \   'vimwiki': ['cspell'],
 \   'eruby.yaml': ['cspell'],
+\   'scss': ['stylelint'],
+\   'terraform': ['tflint'],
 \}
 
 " fixers
@@ -205,6 +208,8 @@ let g:ale_fixers = {
 \   '*': ['remove_trailing_lines', 'trim_whitespace'],
 \   'markdown': ['prettier'],
 \   'eruby.yaml': ['prettier'],
+\   'typescript': [],
+\   'eruby': ['herb-formatter'],
 \}
 
 " setup Ruby-lsp
@@ -216,6 +221,24 @@ call ale#linter#Define('ruby', {
 \   'executable': 'ruby-lsp',
 \   'project_root': function('ale#ruby#FindProjectRoot'),
 \})
+
+" setup Herb lint
+call ale#linter#Define('eruby', {
+\   'name': 'herb-lint',
+\   'lsp': 'stdio',
+\   'command': 'herb-lint',
+\   'executable': 'herb-lint',
+\   'project_root': function('ale#ruby#FindProjectRoot'),
+\})
+
+" setup herb formatter
+function! HerbFormatter(buffer) abort
+  return {
+        \   'command': 'herb-format'
+        \}
+endfunction
+
+execute ale#fix#registry#Add('herb-formatter', 'HerbFormatter', ['eruby'], 'herb-formatter for erb')
 
 " only run linters I tell you to
 let g:ale_linters_explicit = 1

@@ -19,6 +19,9 @@ export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 # GOVUK
 export PATH="/Users/meyric/govuk/govuk-docker/exe:$PATH"
 
+# Postgre
+export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
+
 # Setup terminal, and turn on colors
 export TERM=xterm-256color
 
