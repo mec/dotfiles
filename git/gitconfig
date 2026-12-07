@@ -1,7 +1,7 @@
 [user]
-  email = meyric@dxw.com
+  email = meyric.rawlings@mtvh.co.uk
   name = meyric
-  signkey = 0xC3EDAF09BECD20E5
+  signkey = 0xB25E2BD44B1F0A74
 [core]
   pager = less -MS
   editor = vim
