@@ -68,3 +68,6 @@ export NVM_DIR="$HOME/.nvm"
 
 # Bitwarden ssh
 export SSH_AUTH_SOCK=/Users/meyric/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock
+
+# aws-vault
+export AWS_VAULT_BACKEND=file
