@@ -22,6 +22,9 @@ export PATH="/Users/meyric/govuk/govuk-docker/exe:$PATH"
 # Postgre
 export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 
+# Claude
+export PATH="$HOME/.local/bin:$PATH"
+
 # Setup terminal, and turn on colors
 export TERM=xterm-256color
 
@@ -37,7 +40,7 @@ export GREP_COLOR='3;33'
 
 export LESS='--ignore-case --raw-control-chars'
 export PAGER='less'
-export EDITOR='vim'
+export EDITOR='nvim'
 
 # CTAGS Sorting in VIM/Emacs is better behaved with this in place
 export LC_COLLATE=C
@@ -61,7 +64,7 @@ export BORG_REPO=ssh://borg@10.0.81.100:2222/var/backups/borg/
 export DISABLE_SPRING=true
 
 # Merge tool
-export THOR_MERGE=vimdiff
+export THOR_MERGE='nvim -d'
 
 # nvm
 export NVM_DIR="$HOME/.nvm"

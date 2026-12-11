@@ -13,8 +13,8 @@ alias bi='bundle install'
 ## git
 alias g='git'
 
-## vim
-alias v='vim'
+## neovim
+alias v='nvim'
 
 ## rails
 alias r='bin/rails'

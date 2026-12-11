@@ -22,6 +22,13 @@ ln -sf ~/src/dotfiles/ssh/config ~/.ssh/config
 # vim
 ln -sf ~/src/dotfiles/vim/vimrc ~/.vimrc
 
+# neovim
+mkdir -p ~/.config
+ln -sfn ~/src/dotfiles/nvim ~/.config/nvim
+
+# rex
+ln -sfn ~/src/dotfiles/rex ~/.config/rex
+
 # ruby
 ln -sf ~/src/dotfiles/ruby/ruby-version ~/.ruby-version
 ln -sf ~/src/dotfiles/ruby/irbrc ~/.irbrc

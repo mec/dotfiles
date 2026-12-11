@@ -5,7 +5,12 @@ brew 'zsh-syntax-highlighting'
 # vim
 brew 'vim'
 
+# neovim
+brew 'neovim'
+
+# linters and formatters (used by Neovim)
 brew 'gitlint'
+brew 'prettier'
 
 # bat
 brew bat
