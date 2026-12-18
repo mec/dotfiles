@@ -2,6 +2,9 @@
 brew 'zsh'
 brew 'zsh-syntax-highlighting'
 
+# pinentry
+brew 'pinentry'
+
 # vim
 brew 'vim'
 
@@ -13,7 +16,7 @@ brew 'gitlint'
 brew 'prettier'
 
 # bat
-brew bat
+brew 'bat'
 
 # direnv
 brew 'direnv'
@@ -26,11 +29,13 @@ brew 'gpg'
 
 # git
 brew 'git'
+brew 'gitlint'
 
 # GitHub
 brew 'gh'
 
 # ruby
+brew 'rv'
 brew 'chruby'
 brew 'ruby-install'
 
@@ -44,8 +49,13 @@ brew 'yarn'
 #brew 'composer'
 
 # javascript
+brew 'nvm'
+brew 'node'
 
-# db
+# stripe
+brew 'stripe'
+
+# databse
 #brew 'sqlite'
 #brew 'postgresql'
 brew 'libpq'
@@ -53,8 +63,18 @@ brew 'libpq'
 # redis
 #brew 'redis'
 
-# terraform
+# tofu/terraform
 #brew 'terraform'
+brew 'opentofu'
+brew 'tflint'
+brew 'tfsec'
+
+# AWS
+brew 'aws-cli'
+brew 'aws-vault'
+
+# overmind
+brew 'overmind'
 
 # Rigprep
 brew 'ripgrep'
@@ -68,11 +88,12 @@ cask 'firefox@developer-edition'
 cask 'github'
 cask 'postico'
 cask 'slack'
-cask 'gitify'
-
-# appstore
-
-mas 'bitwarden'
+cask 'bitwarden'
+cask 'android-studio'
+cask 'android-commandlinetools'
+cask 'session-manager-plugin'
+cask 'docker-desktop'
+cask 'copilot-cli'
 
 # fonts
 cask 'font-ia-writer-mono'
