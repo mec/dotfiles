@@ -146,7 +146,8 @@ vim.diagnostic.config({
 })
 
 -- vim-test
-vim.g["test#custom_strategies"] = { rex = require("rex_test") }
+local rex_test = require("rex_test")
+vim.g["test#custom_strategies"] = { rex = rex_test.strategy }
 vim.g["test#strategy"] = "rex"
 vim.g["test#neovim#term_position"] = "botright 30"
 vim.g["test#enabled_runners"] = { "ruby#rspec", "ruby#minitest", "javascript#jest" }
@@ -162,6 +163,7 @@ map("<leader>l", "<cmd>TestLast<cr>")
 map("<leader>a", "<cmd>TestSuite<cr>")
 map("<leader>gt", "<cmd>TestVisit<cr>")
 map("<leader>L", "<cmd>TestLastFailures<cr>")
+map("<leader>tc", rex_test.close_pane)
 
 -- gitgutter
 -- list hunks in the quickfix window (current file, or all files)
