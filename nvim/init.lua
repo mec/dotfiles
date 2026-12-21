@@ -3,7 +3,7 @@
 -- leader is space; set before any mappings
 vim.g.mapleader = " "
 
--- use nvim-tree instead of the built-in netrw file browser
+-- NERDTree replaces the built-in netrw file browser
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
@@ -89,7 +89,7 @@ vim.call("plug#begin", data_dir .. "/plugged")
   Plug("dense-analysis/ale")
   Plug("janko/vim-test")
   Plug("airblade/vim-gitgutter")
-  Plug("nvim-tree/nvim-tree.lua")
+  Plug("preservim/nerdtree")
   Plug("ibhagwan/fzf-lua")
   Plug("tpope/vim-endwise")
   Plug("tpope/vim-rails")
@@ -170,26 +170,15 @@ map("<leader>gsa", "<cmd>GitGutterQuickFix | copen 20<cr>")
 -- stage the hunk under the cursor
 map("<leader>gg", "<cmd>GitGutterStageHunk<cr>")
 
--- nvim-tree: file tree on the right, toggled with -
--- (no icon font: file icons and git marks are off, folder arrows are plain characters)
-local ok, nvim_tree = pcall(require, "nvim-tree")
-if ok then
-  nvim_tree.setup({
-    view = { side = "right", width = 80 },
-    filters = { dotfiles = false },
-    actions = { open_file = { quit_on_open = true } },
-    renderer = {
-      root_folder_label = false,
-      icons = {
-        show = { file = false, folder = false, folder_arrow = true, git = false },
-        glyphs = {
-          folder = { arrow_closed = "▸", arrow_open = "▾" },
-        },
-      },
-    },
-  })
-  map("-", "<cmd>NvimTreeToggle<cr>")
-end
+-- NERDTree: file tree on the right, toggled with -
+vim.g.NERDTreeShowHidden = 1
+vim.g.NERDTreeHighlightCursorline = 1
+vim.g.NERDTreeWinSize = 80
+vim.g.NERDTreeWinPos = "right"
+vim.g.NERDTreeMinimalUI = 1
+vim.g.NERDTreeAutoDeleteBuffer = 1
+vim.g.NERDTreeQuitOnOpen = 1
+map("-", "<cmd>NERDTreeToggle<cr>")
 
 -- fzf-lua: fuzzy finding with fzf; buffers, and files/content search outside Rex
 local ok, fzf = pcall(require, "fzf-lua")
